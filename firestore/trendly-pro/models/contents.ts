@@ -6,6 +6,7 @@ import { Platform } from "../constants/platform";
 import { IComment } from "./comments";
 import { IContentCompositionRef } from "./composition";
 import { IContentAudio, IContentDesignRef } from "./design";
+import { IContentDesignV3Ref } from "./design-v3";
 import { IPublicShareRef } from "./share-links";
 
 export enum ContentStatus {
@@ -172,6 +173,17 @@ export interface IContent {
     // inside it. Absent on every content nobody has opened the timeline on,
     // which still renders via designRef through a one-clip composition.
     compositionRef?: IContentCompositionRef;
+    // Pointer to this content's Design Studio v3 film, when it has one.
+    //
+    // Unrelated to designRef/compositionRef above, which are v2: those point at
+    // revisions stored UNDER this content, while a v3 design is its own
+    // document and merely carries this content's id. A content can only have
+    // one of the two kinds, because only one surface authored it.
+    //
+    // `previewUrl` is the one that matters before a render: it plays the film
+    // as it stands, which is what makes a freshly written design visible on
+    // the post rather than only inside the studio.
+    designV3Ref?: IContentDesignV3Ref;
     // Generated music/voiceover attached to a video content (muxed at render).
     audio?: IContentAudio;
     // Canva deep-edit bridge references.
